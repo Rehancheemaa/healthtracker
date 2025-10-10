@@ -1,156 +1,103 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import styles from './Navbar.module.css';
+import {
+  Dashboard as DashboardIcon,
+  PersonAdd as PersonAddIcon,
+  Pets as PetsIcon,
+  Vaccines as VaccinesIcon,
+  MedicalServices as MedicalServicesIcon,
+  Notifications as NotificationsIcon,
+  Assessment as AssessmentIcon,
+  Description as DescriptionIcon,
+  Info as InfoIcon,
+  Logout as LogoutIcon,
+  Menu as MenuIcon,
+  Close as CloseIcon,
+  Home as HomeIcon,
+} from '@mui/icons-material';
 
 const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const isActive = (path: string) => location.pathname === path;
-
-  const navLinks = [
-    { to: "/", label: "Home" },
-    { to: "/dashboard", label: "Dashboard" },
-    { to: "/vaccinations", label: "Vaccinations" },
-    { to: "/notifications", label: "Notifications" },
+  const navItems = [
+    { to: '/', label: 'Home', icon: <HomeIcon /> },
+    { to: '/dashboard', label: 'Dashboard', icon: <DashboardIcon /> },
+    { to: '/add-child', label: 'Add Child', icon: <PersonAddIcon /> },
+    { to: '/add-pet', label: 'Add Pet', icon: <PetsIcon /> },
+    { to: '/vaccinations', label: 'Vaccinations', icon: <VaccinesIcon /> },
+    { to: '/records', label: 'Health Records', icon: <MedicalServicesIcon /> },
+    { to: '/reminders', label: 'Reminders', icon: <NotificationsIcon /> },
+    { to: '/reports', label: 'Reports', icon: <AssessmentIcon /> },
+    { to: '/certificates', label: 'Certificates', icon: <DescriptionIcon /> },
+    { to: '/about', label: 'About', icon: <InfoIcon /> },
   ];
 
+  const isActive = (path: string) => location.pathname === path;
+  const handleLogout = () => navigate('/login');
+
   return (
-    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
-      <div className={styles.container}>
-        <div className={styles.navContent}>
-          {/* Logo Section */}
-          <Link to="/" className={styles.logoContainer}>
-            <svg
-              className={styles.logoIcon}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-              />
-            </svg>
-            <span className={`${styles.logoText} ${isScrolled ? styles.logoTextScrolled : ''}`}>
-              HealthTrack
-            </span>
-          </Link>
+    <>
+      {/* --- MENU BUTTON (Always visible outside sidebar) --- */}
+      {!sidebarOpen && (
+        <button
+          className={styles.menuButtonOutside}
+          onClick={() => setSidebarOpen(true)}
+        >
+          <MenuIcon />
+        </button>
+      )}
 
-          {/* Desktop Navigation */}
-          <div className={styles.desktopNav}>
-            {navLinks.map((link) => {
-              const linkClass = [
-                styles.navLink,
-                isActive(link.to) 
-                  ? styles.navLinkActive 
-                  : isScrolled 
-                    ? styles.navLinkInactiveScrolled 
-                    : styles.navLinkInactive
-              ].join(' ');
+      {/* --- SIDEBAR --- */}
+      <div className={`${styles.sidebar} ${sidebarOpen ? styles.open : ''}`}>
+        <div className={styles.sidebarHeader}>
+          <h2 className={styles.logo}>HealthGuard</h2>
 
-              return (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className={linkClass}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Desktop Auth Buttons */}
-          <div className={styles.authButtons}>
-            <Link
-              to="/login"
-              className={`${styles.loginButton} ${
-                isScrolled ? styles.loginButtonScrolled : styles.loginButtonUnscrolled
-              }`}
-            >
-              Log In
-            </Link>
-            <Link
-              to="/signup"
-              className={styles.signupButton}
-            >
-              Sign Up
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
+          {/* --- CLOSE BUTTON (inside sidebar header) --- */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`${styles.mobileMenuButton} ${
-              isScrolled ? styles.mobileMenuButtonScrolled : styles.mobileMenuButtonUnscrolled
-            }`}
+            className={styles.closeButton}
+            onClick={() => setSidebarOpen(false)}
           >
-            {mobileMenuOpen ? (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            <CloseIcon />
           </button>
         </div>
+
+        <nav className={styles.sidebarNav}>
+          {navItems.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={`${styles.sidebarLink} ${
+                isActive(item.to) ? styles.sidebarLinkActive : ''
+              }`}
+              onClick={() => setSidebarOpen(false)}
+            >
+              <span className={styles.sidebarLinkIcon}>{item.icon}</span>
+              {item.label}
+            </Link>
+          ))}
+
+          <button
+            onClick={() => {
+              handleLogout();
+              setSidebarOpen(false);
+            }}
+            className={`${styles.sidebarLink} ${styles.logoutButton}`}
+          >
+            <LogoutIcon className={styles.sidebarLinkIcon} />
+            Logout
+          </button>
+        </nav>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className={styles.mobileMenu}>
-          <div className={styles.mobileNav}>
-            {navLinks.map((link) => {
-              const linkClass = [
-                styles.mobileNavLink,
-                isActive(link.to) ? styles.mobileNavLinkActive : styles.mobileNavLinkInactive
-              ].join(' ');
-
-              return (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className={linkClass}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-          <div className={styles.mobileAuthButtons}>
-            <Link
-              to="/login"
-              className={styles.mobileLoginButton}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Log In
-            </Link>
-            <Link
-              to="/signup"
-              className={styles.mobileSignupButton}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Sign Up
-            </Link>
-          </div>
-        </div>
-      )}
-    </nav>
+      {/* --- OVERLAY --- */}
+      <div
+        className={`${styles.overlay} ${sidebarOpen ? styles.open : ''}`}
+        onClick={() => setSidebarOpen(false)}
+      ></div>
+    </>
   );
 };
 

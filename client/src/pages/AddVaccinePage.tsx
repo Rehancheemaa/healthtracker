@@ -11,6 +11,32 @@ interface VaccineFormData {
   administeredBy: string;
 }
 
+const commonVaccines = [
+  'BCG',
+  'Hepatitis B (HepB)',
+  'DTaP (Diphtheria, Tetanus, Pertussis)',
+  'Hib (Haemophilus influenzae type b)',
+  'IPV (Inactivated Polio Vaccine)',
+  'PCV (Pneumococcal Conjugate Vaccine)',
+  'Rotavirus',
+  'MMR (Measles, Mumps, Rubella)',
+  'Varicella (Chickenpox)',
+  'Hepatitis A (HepA)',
+  'Influenza (Flu)',
+  'COVID-19',
+  'HPV (Human Papillomavirus)',
+  'Meningococcal',
+  'Tdap (Tetanus, Diphtheria, Pertussis)',
+  'Shingles',
+  'Pneumococcal Polysaccharide (PPSV23)',
+  'Japanese Encephalitis',
+  'Rabies',
+  'Yellow Fever',
+  'Typhoid',
+  'Cholera',
+  'Other'
+];
+
 const AddVaccinePage: React.FC = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState<VaccineFormData>({
@@ -63,7 +89,6 @@ const AddVaccinePage: React.FC = () => {
     }
   };
   
-
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -95,16 +120,21 @@ const AddVaccinePage: React.FC = () => {
           <label htmlFor="name" className={styles.formLabel}>
             Vaccine Name <span className={styles.required}>*</span>
           </label>
-          <input
-            type="text"
+          <select
             id="name"
             name="name"
             value={formData.name}
             onChange={handleChange}
             className={styles.formInput}
-            placeholder="e.g., COVID-19, Flu, MMR"
             required
-          />
+          >
+            <option value="">Select a vaccine...</option>
+            {commonVaccines.map((vaccine) => (
+              <option key={vaccine} value={vaccine}>
+                {vaccine}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className={styles.formRow}>
@@ -168,7 +198,7 @@ const AddVaccinePage: React.FC = () => {
               value={formData.administeredBy}
               onChange={handleChange}
               className={styles.formInput}
-              placeholder="e.g., Dr. Smith, City Hospital"
+              placeholder="e.g., Dr, City Hospital"
             />
           </div>
         </div>

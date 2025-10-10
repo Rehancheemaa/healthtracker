@@ -15,8 +15,8 @@ const AppContent: React.FC = () => {
 
   return (
     <>
-      {!hideLayout && <Header />}
-      {/* {!hideLayout && <Navbar />} */}
+      {/* {!hideLayout && <Header />} */}
+      {!hideLayout && <Navbar />}
 
       <main className={!hideLayout ? 'flex-grow container mx-auto p-4' : ''}>
         <AppRoutes />
