@@ -1,0 +1,163 @@
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(to bottom right, #f9fafb, #f3f4f6);
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e5e7eb;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.unreadBadge {
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+  display: inline-block;
+}
+
+.markAllButton {
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.markAllButton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+.notificationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.notificationCard {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border-left: 4px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.notificationCardUnread {
+  border-left: 4px solid #3b82f6;
+  background: #f8fafc;
+}
+
+.notificationCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.notificationContent {
+  padding: 1.25rem 1.5rem;
+}
+
+.notificationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.notificationTitle {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.notificationMessage {
+  color: #4b5563;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.notificationTime {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-left: 0.75rem;
+  white-space: nowrap;
+}
+
+.notificationActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1rem;
+}
+
+.actionButton {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.primaryAction {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+}
+
+.primaryAction:hover {
+  background-color: #2563eb;
+}
+
+.secondaryAction {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+}
+
+.secondaryAction:hover {
+  background-color: #f3f4f6;
+}
+
+/* Loading Spinner */
+.loadingState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.loadingSpinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0.25rem solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

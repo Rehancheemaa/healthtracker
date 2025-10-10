@@ -1,0 +1,106 @@
+.dashboardContainer {
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(135deg, #eef2ff, #f0f9ff, #ecfeff);
+  font-family: 'Inter', sans-serif;
+}
+
+.headerSection {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.dashboardHeading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+}
+
+.welcomeText {
+  color: #475569;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.logoutBtn {
+  padding: 0.6rem 1.25rem;
+  background: linear-gradient(90deg, #ef4444, #f87171);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.logoutBtn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #dc2626, #f43f5e);
+}
+
+.gridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboardCard {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+.dashboardCard:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.cardIcon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+  color: white;
+}
+.cardIconSvg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* Gradient Icon Colors */
+.iconBlue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.iconPurple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.iconTeal { background: linear-gradient(135deg, #06b6d4, #0ea5e9); }
+.iconGreen { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.iconOrange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.iconPink { background: linear-gradient(135deg, #ec4899, #db2777); }
+
+.cardTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.cardDescriptionText {
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+@media (max-width: 768px) {
+  .dashboardContainer {
+    padding: 1.5rem 1rem;
+  }
+  .dashboardHeading {
+    font-size: 1.5rem;
+  }
+}
