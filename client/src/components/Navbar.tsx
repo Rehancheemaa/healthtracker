@@ -16,6 +16,7 @@ import {
   Close as CloseIcon,
   Home as HomeIcon,
 } from '@mui/icons-material';
+import Header from './Header';
 
 const Navbar: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -40,6 +41,10 @@ const Navbar: React.FC = () => {
 
   return (
     <>
+          <div className={styles.staticHeader}>
+            <h1 className={styles.pageTitle}>HealthGuard | Smart Vaccination Tracker</h1>
+            <p className={styles.pageDescription}>Track vaccination schedules for children and pets.</p>
+          </div>
       {/* --- MENU BUTTON (Always visible outside sidebar) --- */}
       {!sidebarOpen && (
         <button
@@ -49,7 +54,6 @@ const Navbar: React.FC = () => {
           <MenuIcon />
         </button>
       )}
-
       {/* --- SIDEBAR --- */}
       <div className={`${styles.sidebar} ${sidebarOpen ? styles.open : ''}`}>
         <div className={styles.sidebarHeader}>

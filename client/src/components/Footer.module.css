@@ -1,114 +1,261 @@
+/* Modern Footer Styles */
 .footer {
-  background-color: #111827; /* bg-gray-900 */
-  color: #d1d5db; /* text-gray-300 */
-  border-top: 1px solid #1f2937; /* border-gray-800 */
-  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  padding: 4rem 0 2rem;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+  background-size: 200% auto;
+  animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
 }
 
+/* Grid Layout */
 .grid {
   display: grid;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
 }
 
-@media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+/* Brand Section */
+.gridItem:first-child {
+  max-width: 300px;
 }
 
 .title {
   color: white;
-  font-size: 1.125rem; /* text-lg */
-  font-weight: 600; /* font-semibold */
-  margin-bottom: 1rem; /* mb-4 */
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  position: relative;
+  display: inline-block;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 3px;
 }
 
 .description {
-  font-size: 0.875rem; /* text-sm */
-  line-height: 1.5;
+  color: #cbd5e1;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
 }
 
+/* Links Section */
 .sectionTitle {
   color: white;
-  font-size: 1rem; /* text-md */
-  font-weight: 500; /* font-medium */
-  margin-bottom: 0.75rem; /* mb-3 */
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: #3b82f6;
+  border-radius: 2px;
 }
 
 .linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem; /* space-y-2 */
+  gap: 0.75rem;
 }
 
 .link {
-  color: #d1d5db; /* text-gray-300 */
-  transition: color 0.2s ease;
+  color: #cbd5e1;
   text-decoration: none;
-  font-size: 0.875rem; /* text-sm */
+  font-size: 0.9375rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #3b82f6;
+  transition: width 0.3s ease;
 }
 
 .link:hover {
   color: white;
+  padding-left: 8px;
 }
 
+.link:hover::before {
+  width: 15px;
+}
+
+/* Contact Info */
 .contactInfo {
   font-style: normal;
-  font-size: 0.875rem; /* text-sm */
-  line-height: 1.5;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #cbd5e1;
 }
 
-.socialIcons {
+.contactInfo p {
+  margin: 0.5rem 0;
   display: flex;
-  gap: 1rem; /* space-x-4 */
-  margin-top: 0.5rem; /* mt-2 */
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.socialLink {
-  color: #9ca3af; /* text-gray-400 */
+.contactInfo a {
+  color: #cbd5e1;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.socialLink:hover {
-  color: white;
+.contactInfo a:hover {
+  color: #3b82f6;
 }
 
-.copyright {
-  text-align: center;
-  font-size: 0.875rem; /* text-sm */
-  color: #9ca3af; /* text-gray-400 */
-  padding-top: 1.5rem; /* pt-6 */
-  border-top: 1px solid #1f2937; /* border-gray-800 */
+/* Social Icons */
+.socialIcons {
+  display: flex;
+  gap: 1rem;
   margin-top: 1rem;
 }
 
-/* Animation for social icons */
 .socialLink {
-  transition: transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  transition: all 0.3s ease;
 }
 
 .socialLink:hover {
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
 }
 
-/* Responsive adjustments */
-@media (max-width: 767px) {
+/* Copyright Section */
+.copyright {
+  text-align: center;
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1023px) {
   .grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .title, .sectionTitle {
-    font-size: 1.25rem;
-  }
-  
-  .description, .link, .contactInfo {
-    font-size: 1rem;
+    gap: 2rem;
   }
 }
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 3rem 0 2rem;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .gridItem:first-child {
+    max-width: 100%;
+    text-align: center;
+  }
+  
+  .title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .sectionTitle {
+    text-align: center;
+  }
+  
+  .sectionTitle::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .socialIcons {
+    justify-content: center;
+  }
+}
+
+/* Animation for list items */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.linkList li {
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.linkList li:nth-child(1) { animation-delay: 0.1s; }
+.linkList li:nth-child(2) { animation-delay: 0.2s; }
+.linkList li:nth-child(3) { animation-delay: 0.3s; }
+.linkList li:nth-child(4) { animation-delay: 0.4s; }
+.linkList li:nth-child(5) { animation-delay: 0.5s; }

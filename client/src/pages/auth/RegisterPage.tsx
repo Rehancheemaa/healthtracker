@@ -65,7 +65,7 @@ const RegisterPage: React.FC = () => {
     try {
       setLoading(true);
       await signup(formData.email, formData.password, formData.name);
-      navigate('/dashboard');
+      navigate('/home');
     } catch (error: any) {
       setErrors(prev => ({
         ...prev,

@@ -21,18 +21,20 @@ import RemindersPage from './pages/RemindersPage';
 import AddVaccinePage from './pages/AddVaccinePage';
 import PetDetailsPage from './pages/PetDetailsPage';
 import ChildDetailsPage from './pages/ChildDetailsPage';
+import Home from 'pages/Home';
 
 const AppRoutes: React.FC = () => {
   return (
     <Routes>
       {/* Default redirect */}
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/" element={<Navigate to="/home" replace />} />
 
       {/* Authentication */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
       {/* Main application routes */}
+      <Route path="/home" element={<Home />} />
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/add-child" element={<AddChildPage />} />
       <Route path="/add-pet" element={<AddPetPage />} />

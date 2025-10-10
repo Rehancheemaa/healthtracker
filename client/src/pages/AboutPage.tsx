@@ -111,18 +111,6 @@ const AboutPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Contact & Support */}
-      <div className={styles.section}>
-        <div className={styles.sectionContent} style={{ textAlign: 'center' }}>
-          <h2 className={styles.sectionSubtitle}>Need Help?</h2>
-          <p className={styles.sectionDescription}>
-            Have questions or feedback? Our support team is always here to help you make the most of Health Tracker.
-          </p>
-          <Link to="/contact" className={styles.contactButton}>
-            Contact Support
-          </Link>
-        </div>
-      </div>
     </div>
   );
 };

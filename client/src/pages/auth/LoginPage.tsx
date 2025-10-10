@@ -53,7 +53,7 @@ const LoginPage: React.FC = () => {
     try {
       setLoading(true);
       await login(formData.email, formData.password);
-      navigate('/dashboard');
+      navigate('/home');
     } catch (error: any) {
       setErrors(prev => ({
         ...prev,
