@@ -1,21 +1,21 @@
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const morgan = require('morgan');
-const { FRONTEND_URL } = require('./config/env');
+import express, { json } from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import { FRONTEND_URL } from './config/env';
 
 // Import routes
-const authRoutes = require('./routes/authRoutes');
-const childRoutes = require('./routes/childRoutes');
-const petRoutes = require('./routes/petRoutes');
-const vaccineRoutes = require('./routes/vaccineRoutes');
-const recordRoutes = require('./routes/recordRoutes');
-const notificationRoutes = require('./routes/notificationRoutes');
+import authRoutes from './routes/authRoutes';
+import childRoutes from './routes/childRoutes';
+import petRoutes from './routes/petRoutes';
+import vaccineRoutes from './routes/vaccineRoutes';
+import recordRoutes from './routes/recordRoutes';
+import notificationRoutes from './routes/notificationRoutes';
 
 const app = express();
 
 // Middleware
-app.use(express.json());
+app.use(json());
 app.use(helmet());
 app.use(morgan('dev'));
 app.use(cors({
@@ -50,4 +50,4 @@ app.use((err, req, res, next) => {
   });
 });
 
-module.exports = app;
+export default app;
