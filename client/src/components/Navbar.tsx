@@ -41,10 +41,10 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-          <div className={styles.staticHeader}>
+          {/* <div className={styles.staticHeader}>
             <h1 className={styles.pageTitle}>HealthGuard | Smart Vaccination Tracker</h1>
             <p className={styles.pageDescription}>Track vaccination schedules for children and pets.</p>
-          </div>
+          </div> */}
       {/* --- MENU BUTTON (Always visible outside sidebar) --- */}
       {!sidebarOpen && (
         <button
